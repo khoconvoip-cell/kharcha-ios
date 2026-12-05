@@ -1,0 +1,20 @@
+name: Kharcha
+options:
+  bundleIdPrefix: com.mdhossain
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Kharcha:
+    type: application
+    platform: iOS
+    sources:
+      - path: Kharcha
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mdhossain.kharcha
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "খরচ Kharcha"
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
