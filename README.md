@@ -16,4 +16,4 @@ Native iOS compilation requires macOS/Xcode. This repo builds on a GitHub Action
 2. The workflow installs `xcodegen`, generates `Kharcha.xcodeproj` from `project.yml`, then runs `xcodebuild` for the iOS Simulator with `CODE_SIGNING_ALLOWED=NO`.
 3. The simulator `.app` and generated project are uploaded as a workflow artifact.
 
-A simulator build proves compilation only. To install on a real iPhone or publish to the App Store you need an Apple Developer membership, a certificate + provisioning profile stored as GitHub Secrets, and an `xcodebuild archive` / `exportArchive` step.
+A simulator build proves compilation only. The workflow also builds for `iphoneos` with signing disabled and packages an **unsigned `.ipa`** artifact. An unsigned IPA cannot be installed on a stock iPhone as-is: re-sign it with a free Apple ID via AltStore/Sideloadly (7-day certificate, weekly refresh) or with a paid Apple Developer certificate. To install directly or publish, add an Apple Developer membership, a certificate + provisioning profile stored as GitHub Secrets, and an `xcodebuild archive` / `exportArchive` step.
