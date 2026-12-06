@@ -68,7 +68,7 @@ struct TransactionRow: View {
             Spacer(minLength: 6)
             Text(tx.signedAmount)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(tx.isIncome ? .khIncome : .khExpense)
+                .foregroundStyle(tx.isIncome ? Color.khIncome : Color.khExpense)
         }
         .padding(.vertical, 4)
     }

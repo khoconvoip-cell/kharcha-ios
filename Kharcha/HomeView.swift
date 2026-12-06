@@ -84,12 +84,12 @@ struct HomeView: View {
                                  ? "Left \(Bdt.fmt(remaining, grouping: Bdt.grouping))"
                                  : "Over \(Bdt.fmt(-remaining, grouping: Bdt.grouping))")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(remaining >= 0 ? .khIncome : .khExpense)
+                                .foregroundStyle(remaining >= 0 ? Color.khIncome : Color.khExpense)
                         }
                     }
                     if store.dailyBudgetPaisa > 0 {
                         ProgressView(value: progress)
-                            .tint(remaining >= 0 ? .khPrimary : .khExpense)
+                            .tint(remaining >= 0 ? Color.khPrimary : Color.khExpense)
                         if Int(progress * 100) >= store.threshold {
                             Text(todayTotal > store.dailyBudgetPaisa
                                  ? "Over today's budget"
