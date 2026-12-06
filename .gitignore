@@ -1,4 +1,6 @@
 build/
 DerivedData/
 *.xcodeproj/
+artifacts/
+artifacts2/
 .DS_Store

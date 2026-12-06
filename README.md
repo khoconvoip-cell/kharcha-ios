@@ -2,12 +2,17 @@
 
 SwiftUI version of the BDT daily expense tracker. Money is stored as Int64 paisa (100 paisa = 1 BDT).
 
-## Features
-- Add expense: amount in BDT, category, note, date (defaults to today)
-- Daily grouped list with per-day subtotals; swipe to delete
-- Today's total vs. an optional daily budget, with a progress bar and over-budget warning
-- Month-to-date total and top category
-- Data is local: JSON in the app's Documents directory, budget in UserDefaults
+## Features (v2 redesign)
+- Four-tab SwiftUI navigation: Home, Activity, Insights and Settings, with a floating Add button
+- Home dashboard: today's spending with daily-budget progress and warning threshold, monthly overview (expenses, income, previous-month comparison, top category), quick actions and recent transactions
+- Add Transaction sheet: expense/income selector, large ৳ amount field, category icon grid, note, date picker, payment method, validation and Undo
+- Activity: search, type/category/date filters, sorting, edit and delete with confirmation and Undo
+- Insights: Swift Charts with week/month/year periods, daily bars, six-month trend, category donut and honest empty states
+- Budgets: daily, monthly and per-category limits with a configurable alert threshold
+- Settings: light/dark/system themes, digit grouping, category management, CSV export and JSON backup/restore
+- Local data: JSON in the app's Documents directory, preferences in UserDefaults; v1 records migrate without loss
+
+Money is stored as Int64 **paisa** (100 paisa = 1 BDT).
 
 ## Build
 Native iOS compilation requires macOS/Xcode. This repo builds on a GitHub Actions `macos-15` runner:
