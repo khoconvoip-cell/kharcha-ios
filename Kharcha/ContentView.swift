@@ -37,6 +37,7 @@ struct ContentView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                 .tag(3)
         }
+        .tint(Color.khPrimary)
         .environmentObject(toast)
         .overlay(alignment: .bottomTrailing) {
             if tab == 0 || tab == 1 {

@@ -56,17 +56,44 @@ final class ExpenseStore: ObservableObject {
 
     private func loadItems() {
         let decoder = JSONDecoder()
-        if let data = try? Data(contentsOf: fileURL),
-           let decoded = try? decoder.decode([Tx].self, from: data) {
-            items = decoded.sorted { $0.createdAt > $1.createdAt }
-            return
+        if let data = try? Data(contentsOf: fileURL) {
+            if let decoded = try? decoder.decode([Tx].self, from: data) {
+                items = decoded.sorted { $0.createdAt > $1.createdAt }
+                return
+            }
+            // The file exists but will not decode. Never fall through to an empty
+            // store here: the next save would overwrite it and the records would be
+            // gone for good. Move it aside so it can still be recovered by hand.
+            quarantine(fileURL, reason: "kharcha-v2.json could not be decoded")
         }
         // Migrate v1 data without discarding it.
-        if let data = try? Data(contentsOf: legacyURL),
-           let decoded = try? decoder.decode([Tx].self, from: data) {
-            items = decoded.sorted { $0.createdAt > $1.createdAt }
-            saveItems()
+        if let data = try? Data(contentsOf: legacyURL) {
+            if let decoded = try? decoder.decode([Tx].self, from: data) {
+                items = decoded.sorted { $0.createdAt > $1.createdAt }
+                saveItems()
+            } else {
+                quarantine(legacyURL, reason: "expenses.json could not be decoded")
+            }
         }
+    }
+
+    /// Renames an unreadable store so it survives the next save, and records why.
+    private func quarantine(_ url: URL, reason: String) {
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        let stamp = Int(Date().timeIntervalSince1970)
+        let target = url.deletingLastPathComponent()
+            .appendingPathComponent("\(url.lastPathComponent).corrupt-\(stamp)")
+        try? FileManager.default.moveItem(at: url, to: target)
+        Diagnostics.record(
+            "store quarantined",
+            """
+            \(reason)
+            Original: \(url.lastPathComponent)
+            Preserved as: \(target.lastPathComponent)
+            A fresh store was started. The original file is still in the app's \
+            Documents directory and can be recovered manually.
+            """
+        )
     }
 
     private func saveItems() {
