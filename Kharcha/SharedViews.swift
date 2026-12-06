@@ -31,7 +31,7 @@ struct ToastView: View {
                         toast.undo = nil
                     }
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(.khPrimary)
+                    .foregroundStyle(Color.khPrimary)
                 }
             }
             .padding(.horizontal, 16)
@@ -59,10 +59,10 @@ struct TransactionRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(tx.category)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.khText)
+                    .foregroundStyle(Color.khText)
                 Text(subtitle)
                     .font(.caption)
-                    .foregroundStyle(.khSecondary)
+                    .foregroundStyle(Color.khSecondary)
                     .lineLimit(1)
             }
             Spacer(minLength: 6)
@@ -89,11 +89,11 @@ struct DayHeader: View {
         HStack {
             Text(Dates.label(date))
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.khSecondary)
+                .foregroundStyle(Color.khSecondary)
             Spacer()
             Text(Bdt.fmt(total, grouping: Bdt.grouping))
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.khSecondary)
+                .foregroundStyle(Color.khSecondary)
         }
         .padding(.top, 6)
     }
@@ -123,7 +123,7 @@ struct CategoryGrid: View {
                         Text(category)
                             .font(.caption2)
                             .lineLimit(1)
-                            .foregroundStyle(.khText)
+                            .foregroundStyle(Color.khText)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 9)
@@ -146,10 +146,10 @@ struct EmptyState: View {
         VStack(spacing: 8) {
             Image(systemName: "circle.dashed")
                 .font(.system(size: 38))
-                .foregroundStyle(.khPrimary)
+                .foregroundStyle(Color.khPrimary)
             Text(message)
                 .font(.subheadline)
-                .foregroundStyle(.khSecondary)
+                .foregroundStyle(Color.khSecondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

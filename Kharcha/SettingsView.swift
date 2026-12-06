@@ -31,7 +31,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Settings")
                     .font(.title2.weight(.bold))
-                    .foregroundStyle(.khText)
+                    .foregroundStyle(Color.khText)
 
                 VStack(alignment: .leading, spacing: 10) {
                     SectionTitle(text: "Appearance")
@@ -42,7 +42,7 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     Toggle("Group large amounts (1,234)", isOn: $store.grouping)
-                        .tint(.khPrimary)
+                        .tint(Color.khPrimary)
                 }
                 .padding(16)
                 .khCard()
@@ -51,30 +51,30 @@ struct SettingsView: View {
                     SectionTitle(text: "Budgets & categories")
                     Text("Daily \(Bdt.fmt(store.dailyBudgetPaisa, grouping: Bdt.grouping)) · Monthly \(Bdt.fmt(store.monthlyBudgetPaisa, grouping: Bdt.grouping)) · Warn at \(store.threshold)%")
                         .font(.caption)
-                        .foregroundStyle(.khSecondary)
+                        .foregroundStyle(Color.khSecondary)
                     Button {
                         showBudgets = true
                     } label: {
                         Label("Configure budgets", systemImage: "banknote")
                             .font(.subheadline.weight(.semibold))
                     }
-                    .foregroundStyle(.khPrimary)
+                    .foregroundStyle(Color.khPrimary)
 
                     HStack {
                         TextField("New category", text: $newCategory)
                             .textFieldStyle(.roundedBorder)
                         Button("Add") { addCategory() }
                             .buttonStyle(.borderedProminent)
-                            .tint(.khPrimary)
+                            .tint(Color.khPrimary)
                     }
                     if store.customCategories.isEmpty {
                         Text("No custom categories yet")
                             .font(.caption)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                     } else {
                         ForEach(store.customCategories, id: \.self) { category in
                             HStack {
-                                Image(systemName: Bdt.symbol(category)).foregroundStyle(.khPrimary)
+                                Image(systemName: Bdt.symbol(category)).foregroundStyle(Color.khPrimary)
                                 Text(category).font(.subheadline)
                                 Spacer()
                             }
@@ -93,7 +93,7 @@ struct SettingsView: View {
                     SectionTitle(text: "Your data")
                     Text("Everything stays on this device. Export or back up whenever you like.")
                         .font(.caption)
-                        .foregroundStyle(.khSecondary)
+                        .foregroundStyle(Color.khSecondary)
                     HStack {
                         Button {
                             shareFile = writeFile(named: "kharcha-transactions.csv", text: store.exportCSV())
@@ -117,14 +117,14 @@ struct SettingsView: View {
                         Label("Restore from backup", systemImage: "arrow.uturn.down")
                             .font(.caption.weight(.semibold))
                     }
-                    .foregroundStyle(.khPrimary)
+                    .foregroundStyle(Color.khPrimary)
                 }
                 .padding(16)
                 .khCard()
 
                 Text("খরচ Kharcha · version 2.0\nOffline-first · Made in Bangladesh")
                     .font(.caption)
-                    .foregroundStyle(.khSecondary)
+                    .foregroundStyle(Color.khSecondary)
                     .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
                     .padding(.top, 8)

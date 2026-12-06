@@ -62,7 +62,7 @@ struct AddTransactionView: View {
                         HStack(spacing: 6) {
                             Text("৳")
                                 .font(.title.weight(.semibold))
-                                .foregroundStyle(.khPrimary)
+                                .foregroundStyle(Color.khPrimary)
                             TextField("0.00", text: $amount)
                                 .font(.system(size: 30, weight: .bold))
                                 .keyboardType(.decimalPad)
@@ -92,7 +92,7 @@ struct AddTransactionView: View {
                     if let errorText {
                         Text(errorText)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.khExpense)
+                            .foregroundStyle(Color.khExpense)
                     }
 
                     Button {

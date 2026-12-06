@@ -49,18 +49,18 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(greeting)
                             .font(.caption)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                         Text("খরচ Kharcha")
                             .font(.title2.weight(.bold))
-                            .foregroundStyle(.khText)
+                            .foregroundStyle(Color.khText)
                         Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                             .font(.caption2)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                     }
                     Spacer()
                     Button(action: onBudgets) {
                         Image(systemName: "gearshape.fill")
-                            .foregroundStyle(.khPrimary)
+                            .foregroundStyle(Color.khPrimary)
                             .frame(width: 42, height: 42)
                             .background(Color.khSurface, in: Circle())
                     }
@@ -71,13 +71,13 @@ struct HomeView: View {
                     SectionTitle(text: "Today's spending")
                     Text(Bdt.fmt(todayTotal, grouping: Bdt.grouping))
                         .font(.system(size: 32, weight: .bold))
-                        .foregroundStyle(.khText)
+                        .foregroundStyle(Color.khText)
                     HStack {
                         Text(store.dailyBudgetPaisa > 0
                              ? "Daily budget \(Bdt.fmt(store.dailyBudgetPaisa, grouping: Bdt.grouping))"
                              : "No daily budget set")
                             .font(.caption)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                         Spacer()
                         if store.dailyBudgetPaisa > 0 {
                             Text(remaining >= 0
@@ -95,7 +95,7 @@ struct HomeView: View {
                                  ? "Over today's budget"
                                  : "\(Int(progress * 100))% of today's budget used")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(.khWarning)
+                                .foregroundStyle(Color.khWarning)
                         }
                     }
                 }
@@ -108,19 +108,19 @@ struct HomeView: View {
                         Spacer()
                         Text(Dates.monthLabel(Date()))
                             .font(.caption2)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                     }
                     HStack {
                         VStack(alignment: .leading) {
-                            Text("Expenses").font(.caption).foregroundStyle(.khSecondary)
+                            Text("Expenses").font(.caption).foregroundStyle(Color.khSecondary)
                             Text(Bdt.fmt(monthExpense, grouping: Bdt.grouping))
-                                .font(.headline).foregroundStyle(.khExpense)
+                                .font(.headline).foregroundStyle(Color.khExpense)
                         }
                         Spacer()
                         VStack(alignment: .leading) {
-                            Text("Income").font(.caption).foregroundStyle(.khSecondary)
+                            Text("Income").font(.caption).foregroundStyle(Color.khSecondary)
                             Text(Bdt.fmt(monthIncome, grouping: Bdt.grouping))
-                                .font(.headline).foregroundStyle(.khIncome)
+                                .font(.headline).foregroundStyle(Color.khIncome)
                         }
                     }
                     Divider()
@@ -128,11 +128,11 @@ struct HomeView: View {
                          ? "\(Bdt.fmt(abs(monthExpense - previousExpense), grouping: Bdt.grouping)) \(monthExpense <= previousExpense ? "less" : "more") than last month"
                          : "No previous month data")
                         .font(.caption)
-                        .foregroundStyle(.khSecondary)
+                        .foregroundStyle(Color.khSecondary)
                     if let top = topCategory {
                         Text("Highest spending: \(top.name) · \(Bdt.fmt(top.value, grouping: Bdt.grouping))")
                             .font(.caption)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                     }
                 }
                 .padding(18)
@@ -153,7 +153,7 @@ struct HomeView: View {
                     Spacer()
                     Button("See all", action: onReports)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.khPrimary)
+                        .foregroundStyle(Color.khPrimary)
                 }
                 .padding(.top, 6)
 
@@ -198,8 +198,8 @@ struct QuickAction: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                Image(systemName: systemImage).foregroundStyle(.khPrimary)
-                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.khText)
+                Image(systemName: systemImage).foregroundStyle(Color.khPrimary)
+                Text(title).font(.caption.weight(.semibold)).foregroundStyle(Color.khText)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 14)

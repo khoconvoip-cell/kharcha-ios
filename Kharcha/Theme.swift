@@ -64,7 +64,7 @@ struct SectionTitle: View {
     var body: some View {
         Text(text)
             .font(.caption.weight(.bold))
-            .foregroundStyle(.khSecondary)
+            .foregroundStyle(Color.khSecondary)
             .textCase(.uppercase)
     }
 }

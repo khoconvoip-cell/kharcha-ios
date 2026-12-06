@@ -38,7 +38,7 @@ struct BudgetView: View {
                             Text(category)
                             Spacer()
                             Text(Bdt.fmt(store.categoryBudgets[category] ?? 0, grouping: Bdt.grouping))
-                                .foregroundStyle(.khSecondary)
+                                .foregroundStyle(Color.khSecondary)
                         }
                         .swipeActions {
                             Button(role: .destructive) {
@@ -51,7 +51,7 @@ struct BudgetView: View {
                 Section {
                     Text("Leave a field empty to disable that budget. Warnings appear on the dashboard when spending reaches the chosen percentage.")
                         .font(.caption)
-                        .foregroundStyle(.khSecondary)
+                        .foregroundStyle(Color.khSecondary)
                 }
             }
             .navigationTitle("Budgets")

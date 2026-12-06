@@ -52,10 +52,10 @@ struct ActivityView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Activity")
                 .font(.title2.weight(.bold))
-                .foregroundStyle(.khText)
+                .foregroundStyle(Color.khText)
             Text("Search and manage every transaction")
                 .font(.caption)
-                .foregroundStyle(.khSecondary)
+                .foregroundStyle(Color.khSecondary)
 
             TextField("Search category or note", text: $query)
                 .textFieldStyle(.roundedBorder)
@@ -85,11 +85,11 @@ struct ActivityView: View {
             HStack {
                 Text("\(filtered.count) transactions")
                     .font(.caption)
-                    .foregroundStyle(.khSecondary)
+                    .foregroundStyle(Color.khSecondary)
                 Spacer()
                 Text("Sort")
                     .font(.caption)
-                    .foregroundStyle(.khSecondary)
+                    .foregroundStyle(Color.khSecondary)
                 Picker("Sort", selection: $sort) {
                     Text("Newest").tag(0)
                     Text("Oldest").tag(1)

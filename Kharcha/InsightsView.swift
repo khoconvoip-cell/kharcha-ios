@@ -62,7 +62,7 @@ struct InsightsView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Insights")
                     .font(.title2.weight(.bold))
-                    .foregroundStyle(.khText)
+                    .foregroundStyle(Color.khText)
 
                 Picker("Period", selection: $period) {
                     Text("Week").tag(0)
@@ -76,18 +76,18 @@ struct InsightsView: View {
                                  period == 1 ? "Spending this month" : "Spending this week")
                     Text(Bdt.fmt(total, grouping: Bdt.grouping))
                         .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(.khText)
+                        .foregroundStyle(Color.khText)
                     HStack {
                         VStack(alignment: .leading) {
-                            Text("Daily average").font(.caption).foregroundStyle(.khSecondary)
+                            Text("Daily average").font(.caption).foregroundStyle(Color.khSecondary)
                             Text(Bdt.fmt(average, grouping: Bdt.grouping))
-                                .font(.subheadline.weight(.bold)).foregroundStyle(.khText)
+                                .font(.subheadline.weight(.bold)).foregroundStyle(Color.khText)
                         }
                         Spacer()
                         VStack(alignment: .leading) {
-                            Text("Highest day").font(.caption).foregroundStyle(.khSecondary)
+                            Text("Highest day").font(.caption).foregroundStyle(Color.khSecondary)
                             Text(highest.map { "\($0.label) · \(Bdt.fmt($0.value, grouping: Bdt.grouping))" } ?? "—")
-                                .font(.subheadline.weight(.bold)).foregroundStyle(.khText)
+                                .font(.subheadline.weight(.bold)).foregroundStyle(Color.khText)
                         }
                     }
                 }
@@ -97,7 +97,7 @@ struct InsightsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(period == 2 ? "Monthly spending" : "Daily spending")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.khText)
+                        .foregroundStyle(Color.khText)
                     if total == 0 {
                         EmptyState(message: "Not enough data yet")
                     } else {
@@ -123,7 +123,7 @@ struct InsightsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Monthly trend")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.khText)
+                        .foregroundStyle(Color.khText)
                     Chart(trendPoints) { point in
                         LineMark(
                             x: .value("Month", point.label),
@@ -141,7 +141,7 @@ struct InsightsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Category breakdown")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.khText)
+                        .foregroundStyle(Color.khText)
                     if categoryPoints.isEmpty {
                         EmptyState(message: "Add spending to see your categories")
                     } else {
@@ -159,7 +159,7 @@ struct InsightsView: View {
                     if let top = categoryPoints.first {
                         Text("Highest spending: \(top.label) · \(Bdt.fmt(top.value, grouping: Bdt.grouping))")
                             .font(.caption)
-                            .foregroundStyle(.khSecondary)
+                            .foregroundStyle(Color.khSecondary)
                     }
                 }
                 .padding(16)
