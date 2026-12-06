@@ -3,4 +3,5 @@ DerivedData/
 *.xcodeproj/
 artifacts/
 artifacts2/
+artifacts-v2/
 .DS_Store
